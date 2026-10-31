@@ -150,9 +150,23 @@
    </table>
 
 
-   <div class="footer">
-     <span>Data:</span> 24/08/2026
-   </div>
- </div>
-</body>
-</html>
+   <<div class="footer">
+  <span>Data:</span>
+  <span id="data-atual">Carregando...</span>
+</div>
+
+<script>
+  function atualizarData() {
+    const data = new Date().toLocaleDateString("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    });
+
+    document.getElementById("data-atual").textContent = data;
+  }
+
+  atualizarData();
+  setInterval(atualizarData, 1000);
+</script>
